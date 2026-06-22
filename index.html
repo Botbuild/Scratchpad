@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idea Scratchpad | Avery</title>
+  <meta name="description" content="A playful sticky-note brainstorming wall for capturing, searching, tagging, coloring, and grouping quick ideas.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#capture" aria-label="Idea Scratchpad home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>
+        <strong>Idea Scratchpad</strong>
+        <small>Avery's quick thought wall</small>
+      </span>
+    </a>
+
+    <nav class="header-actions" aria-label="Scratchpad actions">
+      <a href="#board">Board</a>
+      <button class="ghost-button" type="button" id="exportButton">Export</button>
+      <button class="danger-button" type="button" id="clearButton">Clear</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="capture-zone" id="capture" aria-labelledby="captureTitle">
+      <div class="capture-copy">
+        <p class="eyebrow">Catch it before it disappears</p>
+        <h1 id="captureTitle">A messy, friendly wall for half-formed ideas.</h1>
+        <p>Type the thought, choose a color if you feel like it, and toss it onto the board. Organizing can wait.</p>
+      </div>
+
+      <form class="idea-form" id="ideaForm">
+        <label for="ideaText">Quick idea</label>
+        <textarea id="ideaText" name="ideaText" rows="4" maxlength="280" placeholder="Robot plant sitter that texts when it needs water..." required></textarea>
+
+        <div class="form-grid">
+          <label>
+            Category
+            <select id="categoryInput" name="categoryInput">
+              <option value="School">School</option>
+              <option value="Creative">Creative</option>
+              <option value="Project">Project</option>
+              <option value="Life">Life</option>
+              <option value="Random">Random</option>
+            </select>
+          </label>
+
+          <label>
+            Tags
+            <input id="tagsInput" name="tagsInput" type="text" placeholder="app, story, science">
+          </label>
+        </div>
+
+        <fieldset class="color-picker">
+          <legend>Note color</legend>
+          <label><input type="radio" name="noteColor" value="sun" checked><span class="swatch sun"></span><span class="sr-only">Yellow</span></label>
+          <label><input type="radio" name="noteColor" value="mint"><span class="swatch mint"></span><span class="sr-only">Mint</span></label>
+          <label><input type="radio" name="noteColor" value="sky"><span class="swatch sky"></span><span class="sr-only">Blue</span></label>
+          <label><input type="radio" name="noteColor" value="rose"><span class="swatch rose"></span><span class="sr-only">Pink</span></label>
+          <label><input type="radio" name="noteColor" value="lilac"><span class="swatch lilac"></span><span class="sr-only">Purple</span></label>
+        </fieldset>
+
+        <button class="save-button" type="submit">Pin idea</button>
+      </form>
+    </section>
+
+    <section class="tools-row" aria-label="Find and organize ideas">
+      <label class="search-box">
+        Search ideas
+        <input id="searchInput" type="search" placeholder="Search words, tags, groups...">
+      </label>
+
+      <label>
+        Category
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+
+      <label>
+        Tag
+        <select id="tagFilter">
+          <option value="all">All tags</option>
+        </select>
+      </label>
+
+      <form class="group-form" id="groupForm">
+        <label for="groupInput">New group</label>
+        <div>
+          <input id="groupInput" type="text" maxlength="24" placeholder="Podcast ideas">
+          <button type="submit">Add</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="board-shell" id="board" aria-labelledby="boardTitle">
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">Sticky-note board</p>
+          <h2 id="boardTitle">Dump now. Sort later.</h2>
+        </div>
+        <p id="resultCount" aria-live="polite"></p>
+      </div>
+
+      <div class="board" id="ideaBoard" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState">No notes yet. Add one quick thought and the wall wakes up.</p>
+    </section>
+  </main>
+
+  <dialog class="edit-dialog" id="editDialog">
+    <form method="dialog" id="editForm">
+      <div class="dialog-heading">
+        <h2>Edit note</h2>
+        <button class="icon-button" type="button" id="closeDialog" aria-label="Close edit note">x</button>
+      </div>
+
+      <label for="editText">Idea</label>
+      <textarea id="editText" rows="5" maxlength="280" required></textarea>
+
+      <div class="form-grid">
+        <label>
+          Category
+          <select id="editCategory">
+            <option value="School">School</option>
+            <option value="Creative">Creative</option>
+            <option value="Project">Project</option>
+            <option value="Life">Life</option>
+            <option value="Random">Random</option>
+          </select>
+        </label>
+
+        <label>
+          Tags
+          <input id="editTags" type="text">
+        </label>
+      </div>
+
+      <fieldset class="color-picker" id="editColorPicker">
+        <legend>Note color</legend>
+        <label><input type="radio" name="editColor" value="sun"><span class="swatch sun"></span><span class="sr-only">Yellow</span></label>
+        <label><input type="radio" name="editColor" value="mint"><span class="swatch mint"></span><span class="sr-only">Mint</span></label>
+        <label><input type="radio" name="editColor" value="sky"><span class="swatch sky"></span><span class="sr-only">Blue</span></label>
+        <label><input type="radio" name="editColor" value="rose"><span class="swatch rose"></span><span class="sr-only">Pink</span></label>
+        <label><input type="radio" name="editColor" value="lilac"><span class="swatch lilac"></span><span class="sr-only">Purple</span></label>
+      </fieldset>
+
+      <menu class="dialog-actions">
+        <button class="ghost-button" type="button" id="deleteNote">Delete</button>
+        <button class="save-button" type="submit" value="default">Save note</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
